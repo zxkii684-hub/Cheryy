@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For My Cherry ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --pink-1: #ffd1dc;
+    --pink-2: #ffb3c6;
+    --pink-3: #ff8fab;
+    --red-1: #ff5c8a;
+    --red-2: #e63973;
+    --peach: #ffd6a5;
+    --cream: #fff0f3;
+    --dark: #1a0a14;
+    --text-dark: #2b0a1a;
+    --text-soft: #6b2a44;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    background: linear-gradient(135deg, #ffe0e9 0%, #ffd1dc 25%, #ffb8c8 50%, #ffd6c1 75%, #ffe5ec 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255, 192, 203, 0.4), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(255, 138, 174, 0.3), transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(255, 214, 165, 0.25), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ========== INTRO OVERLAY ========== */
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(135deg, #2b0a1a 0%, #4a0e2a 40%, #6b1a3d 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+  }
+
+  #intro.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .intro-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 92, 138, 0.4), transparent 70%);
+    filter: blur(60px);
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.2); opacity: 0.9; }
+  }
+
+  .intro-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    animation: float-in 1.5s ease;
+  }
+
+  @keyframes float-in {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: #fff;
+    text-shadow: 0 0 30px rgba(255, 138, 174, 0.8), 0 0 60px rgba(255, 92, 138, 0.5);
+    margin-bottom: 2.5rem;
+    letter-spacing: 2px;
+  }
+
+  .intro-btn {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 60px;
+    background: linear-gradient(135deg, #ff5c8a, #e63973);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 40px rgba(255, 92, 138, 0.5), 0 0 30px rgba(255, 138, 174, 0.3);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 50px rgba(255, 92, 138, 0.7), 0 0 40px rgba(255, 138, 174, 0.5);
+  }
+
+  .intro-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.6s ease;
+  }
+
+  .intro-btn:hover::before {
+    left: 100%;
+  }
+
+  /* ========== FLOATING HEARTS ========== */
+  .hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .floating-heart {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(255, 92, 138, 0.6);
+    font-size: 1.5rem;
+    animation: float-up linear infinite;
+    text-shadow: 0 0 15px rgba(255, 138, 174, 0.6);
+    filter: drop-shadow(0 0 8px rgba(255, 138, 174, 0.5));
+  }
+
+  @keyframes float-up {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.6; }
+    100% {
+      transform: translateY(-110vh) translateX(var(--drift, 50px)) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* ========== MAIN CONTENT ========== */
+  main {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 20px 60px;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 80px;
+    animation: fade-up 1.4s ease;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-pretitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--red-2);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(255, 138, 174, 0.6);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    line-height: 1.2;
+    background: linear-gradient(135deg, #c9184a, #ff4d6d, #ff8fa3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: var(--text-soft);
+    font-weight: 500;
+    text-shadow: 0 0 15px rgba(255, 192, 203, 0.5);
+  }
+
+  .hero-divider {
+    margin: 40px auto 0;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff5c8a, transparent);
+    position: relative;
+  }
+
+  .hero-divider::after {
+    content: "❤️";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffe0e9;
+    padding: 0 12px;
+    font-size: 1.2rem;
+  }
+
+  /* ========== CARDS SECTION ========== */
+  .section-title {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: #c9184a;
+    margin: 40px 0 60px;
+    text-shadow: 0 0 25px rgba(255, 138, 174, 0.5);
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+  }
+
+  .card-wrapper {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  .card-wrapper.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card-heading {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: #c9184a;
+    text-align: center;
+    margin-bottom: 18px;
+    text-shadow: 0 0 20px rgba(255, 138, 174, 0.5);
+    letter-spacing: 0.5px;
+  }
+
+  .card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 24px;
+    padding: 40px 35px;
+    box-shadow:
+      0 20px 60px rgba(255, 92, 138, 0.15),
+      0 0 30px rgba(255, 192, 203, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 192, 203, 0.3), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+      0 30px 80px rgba(255, 92, 138, 0.25),
+      0 0 50px rgba(255, 192, 203, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  /* Alternate card styles */
+  .card.alt-1 {
+    background: linear-gradient(135deg, rgba(255, 240, 245, 0.7), rgba(255, 218, 224, 0.6));
+  }
+
+  .card.alt-2 {
+    background: linear-gradient(135deg, rgba(255, 228, 235, 0.7), rgba(255, 192, 203, 0.6));
+  }
+
+  .card.alt-3 {
+    background: linear-gradient(135deg, rgba(255, 245, 238, 0.75), rgba(255, 218, 224, 0.6));
+  }
+
+  .card.alt-4 {
+    background: linear-gradient(135deg, rgba(255, 240, 245, 0.75), rgba(255, 209, 220, 0.7));
+  }
+
+  .card.alt-5 {
+    background: linear-gradient(135deg, rgba(255, 250, 245, 0.75), rgba(255, 192, 203, 0.6));
+  }
+
+  .card p {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+    line-height: 1.85;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Cursive emotional words */
+  .emo {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: 1.35em;
+    color: #c9184a;
+    text-shadow: 0 0 12px rgba(255, 138, 174, 0.55);
+    line-height: 1.2;
+    display: inline-block;
+  }
+
+  .emo-soft {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 600;
+    font-size: 1.2em;
+    color: #e63973;
+    text-shadow: 0 0 10px rgba(255, 138, 174, 0.4);
+    display: inline-block;
+  }
+
+  /* ========== HIDDEN MESSAGE BUTTON ========== */
+  .message-section {
+    text-align: center;
+    margin: 80px 0 60px;
+  }
+
+  .reveal-btn {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: 1.5rem;
+    padding: 20px 50px;
+    background: linear-gradient(135deg, #ff5c8a, #c9184a);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 15px 40px rgba(255, 92, 138, 0.4), 0 0 30px rgba(255, 138, 174, 0.3);
+    transition: all 0.4s ease;
+    letter-spacing: 1px;
+  }
+
+  .reveal-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(255, 92, 138, 0.6), 0 0 40px rgba(255, 138, 174, 0.5);
+  }
+
+  /* ========== MODAL ========== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 5, 15, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    padding: 20px;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal {
+    background: linear-gradient(135deg, rgba(45, 12, 30, 0.95), rgba(75, 20, 50, 0.95));
+    border: 1px solid rgba(255, 138, 174, 0.3);
+    border-radius: 24px;
+    padding: 50px 40px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(255, 92, 138, 0.3);
+    transform: scale(0.8);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .modal-overlay.active .modal {
+    transform: scale(1);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #ffb3c6;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+    line-height: 1;
+  }
+
+  .modal-close:hover {
+    transform: rotate(90deg) scale(1.2);
+    color: #fff;
+  }
+
+  .modal-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+    line-height: 1.7;
+    color: #ffe0e9;
+    text-shadow: 0 0 15px rgba(255, 138, 174, 0.4);
+    opacity: 0;
+    animation: fade-text 2s ease forwards;
+    animation-delay: 0.5s;
+  }
+
+  .modal-text p {
+    margin-bottom: 18px;
+  }
+
+  .modal-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  @keyframes fade-text {
+    to { opacity: 1; }
+  }
+
+  .modal-heart {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: block;
+    animation: beat 1.2s ease-in-out infinite;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.15); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+  }
+
+  /* ========== ENDING SECTION ========== */
+  .ending {
+    text-align: center;
+    padding: 80px 20px 40px;
+  }
+
+  .ending-line {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    background: linear-gradient(135deg, #c9184a, #ff4d6d, #ff8fa3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(255, 138, 174, 0.4);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .ending-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    color: var(--text-soft);
+    font-weight: 500;
+    text-shadow: 0 0 10px rgba(255, 192, 203, 0.5);
+  }
+
+  .ending-cherry {
+    margin-top: 30px;
+    font-size: 2.5rem;
+    display: inline-block;
+    animation: float-cherry 3s ease-in-out infinite;
+  }
+
+  @keyframes float-cherry {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  /* ========== MUSIC TOGGLE ========== */
+  .music-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5c8a, #c9184a);
+    border: none;
+    color: #fff;
+    font-size: 1.3rem;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(255, 92, 138, 0.5);
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .music-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+  }
+
+  .music-toggle.playing {
+    animation: music-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes music-pulse {
+    0%, 100% { box-shadow: 0 10px 30px rgba(255, 92, 138, 0.5), 0 0 0 0 rgba(255, 138, 174, 0.7); }
+    50% { box-shadow: 0 10px 30px rgba(255, 92, 138, 0.5), 0 0 0 20px rgba(255, 138, 174, 0); }
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: var(--text-soft);
+    opacity: 0.8;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 600px) {
+    main { padding: 60px 15px 40px; }
+    .card { padding: 30px 25px; border-radius: 20px; }
+    .cards { gap: 40px; }
+    .modal { padding: 40px 25px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO OVERLAY -->
+<div id="intro">
+  <div class="intro-glow" style="top:20%;left:30%;"></div>
+  <div class="intro-glow" style="bottom:20%;right:25%;animation-delay:1.5s;"></div>
+  <div class="intro-content">
+    <h1 class="intro-title">💖 Only For You my cherry</h1>
+    <button class="intro-btn" onclick="enterSite()">Open</button>
+  </div>
+</div>
+
+<!-- FLOATING HEARTS -->
+<div class="hearts-container" id="hearts"></div>
+
+<!-- HIDDEN MESSAGE MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <span class="modal-heart">❤️</span>
+    <div class="modal-text">
+      <p>There's something I never had the courage to say…</p>
+      <p>but losing your presence made me realize it.</p>
+      <p>You weren't just someone I talked to…</p>
+      <p>you became a part of my everyday life.</p>
+      <p>And when you left… it felt like something inside me went missing too.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MUSIC TOGGLE -->
+<button class="music-toggle" id="musicBtn" onclick="toggleMusic()" title="Toggle music">🎵</button>
+
+<!-- MAIN CONTENT -->
+<main id="mainContent" style="display:none;">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pretitle">For My Cherry 🍒</div>
+    <h1>I Missed You More Than Words Can Say</h1>
+    <div class="hero-sub">This is everything I felt when you were gone...</div>
+    <div class="hero-divider"></div>
+  </section>
+
+  <!-- 11 CARDS -->
+  <section class="cards">
+
+    <!-- 1. The Day You Left -->
+    <div class="card-wrapper">
+      <h2 class="card-heading">🌸 The Day You Left</h2>
+      <div class="card alt-1">
+        <p>The day you left… the things you said, I still remember everything so clearly 🥺</p>
+        <p>At that moment, my internet wasn't working, and I couldn't even say a proper goodbye to you… 💔</p>
+        <p>And that really hurt me.</p>
+        <p>It felt so <span class="emo">incomplete</span>… like something important was left unsaid…</p>
+      </div>
+    </div>
+
+    <!-- 2. That Cute Moment -->
+    <div class="card-wrapper">
+      <h2 class="card-heading">😊 That Cute Moment</h2>
+      <div class="card alt-2">
+        <p>You once said, <span class="emo-soft">"If I'm not there, you'll just talk to other girls and forget me."</span></p>
+        <p>And I remember just smiling at that…</p>
+        <p>because honestly, even the thought of replacing you felt so wrong.</p>
+        <p>It wasn't even about trying…</p>
+        <p>no one ever felt like you did 😊❤️</p>
+      </div>
+    </div>
+
+    <!-- 3. Little Things You Do -->
+    <div class="card-wrapper">
+      <h2 class="card-heading">💌 Little Things You Do</h2>
+      <div class="card alt-3">
+        <p>It wasn't just the big moments…</p>
+        <p>it was the <span class="emo">little things</span> you did.</p>
+        <p>The way you replied…</p>
+        <p>the way you made even normal conversations feel special…</p>
+        <p>even your small habits…</p>
+        <p>they all stayed with me 😊</p>
+        <p>And somehow… those little things meant the most ❤️</p>
+      </div>
+    </div>
+
+    <!-- 4. The Way You Smile -->
+    <div class="card-wrapper">
+      <h2 class="card-heading">❤️ The Way You Smile</h2>
+      <div class="card alt-4">
+        <p>Your smile…</p>
+        <p>I don't think I can ever explain it properly.</p>
+        <p>There was something about it…</p>
+        <p>that could instantly make everything feel <span class="emo">okay</span> 😊</p>
+        <p>No matter how my day was going…</p>
+        <p>just seeing you smile made it better.</p>
+        <p>And honestly…</p>
+        <p>that's something I still miss the most ❤️</p>
+      </div>
+    </div>
+
+    <!-- 5. Late Night Thoughts -->
+    <div class="card-wrapper">
+      <h2 class="card-heading">🌙 Late Night Thoughts</h2>
+      <div class="card alt-5">
+        <p>At night…</p>
+        <p>everything felt a little heavier.</p>
+        <p>When everything got quiet…</p>
+        <p>your thoughts got louder 🌙</p>
+        <p>I'd just lie there…</p>
+        <p>thinking about our conversations…</p>
+        <p>replaying moments again and again.</p>
+        <p>And somehow…</p>
+        <p>nights were always the <span class="emo-soft">hardest</span> without you 💭</p>
+      </div>
+    </div>
+
+    <!-- 6. When I Miss You -->
+    <div class="card-wrapper">
+      <h2 class="card-heading">💭 When I Miss You</h2>
+      <div class="card alt-1">
+        <p>Whenever I miss you…</p>
+        <p>it's not just a small feeling.</p>
+        <p>It's like everything suddenly <span class="emo">reminds me of you</span> 🥺</p>
+        <p>Random moments… random thoughts…</p>
+        <p>and somehow, they all lead back to you.</p>
+        <p>And in those moments…</p>
+        <p>I just sit quietly… missing you more than I can explain 💭</p>
+      </div>
+    </div>
+
+    <!-- 7. My Favorite Memory -->
+    <div class="card-wrapper">
+      <h2 class="card-heading">🥺 My Favorite Memory</h2>
+      <div class="card alt-2">
+        <p>If I had to choose one memory…</p>
+        <p>it would be the moments when we just talked <span class="emo">endlessly</span> 😊</p>
+        <p>No plans, no reason…</p>
+        <p>just us, talking about random things.</p>
+        <p>Those simple moments…</p>
+        <p>somehow became the most special ones for me ❤️</p>
+      </div>
+    </div>
+
+    <!-- 8. Moments I'll Never Forget (REPLACED CONTENT) -->
+    <div class="card-wrapper">
+      <h2 class="card-heading">🌈 Moments I'll Never Forget</h2>
+      <div class="card alt-3">
+        <p>Days felt longer… nights felt quieter 🌙</p>
+        <p>Sometimes, I'd just open my gallery…</p>
+        <p>watching the edits I made for you again and again 🎬❤️</p>
+        <p>And other times…</p>
+        <p>I'd scroll through our old chats,</p>
+        <p>reading every message like it just happened 💭</p>
+        <p>Not because I was stuck…</p>
+        <p>but because those moments meant too much to me 🥺</p>
+        <p>Even now…</p>
+        <p>those <span class="emo">little things</span> still bring you back to me.</p>
+      </div>
+    </div>
+
+    <!-- 9. Why You're Special -->
+    <div class="card-wrapper">
+      <h2 class="card-heading">💕 Why You're Special</h2>
+      <div class="card alt-4">
+        <p>I don't know how to explain it exactly…</p>
+        <p>but you were never just <span class="emo-soft">"someone"</span> to me.</p>
+        <p>There was something about you…</p>
+        <p>that made everything feel different ❤️</p>
+        <p>Your presence…</p>
+        <p>your vibe…</p>
+        <p>it all meant more to me than I ever said.</p>
+      </div>
+    </div>
+
+    <!-- 10. Our First Memory -->
+    <div class="card-wrapper">
+      <h2 class="card-heading">💖 Our First Memory</h2>
+      <div class="card alt-5">
+        <p>I still remember the <span class="emo">first time</span> we really connected…</p>
+        <p>It wasn't anything big…</p>
+        <p>but it felt different.</p>
+        <p>Something about that moment…</p>
+        <p>just stayed with me 💖</p>
+        <p>And maybe that's where everything started.</p>
+      </div>
+    </div>
+
+    <!-- 11. Just For You -->
+    <div class="card-wrapper">
+      <h2 class="card-heading">💖 Just For You</h2>
+      <div class="card alt-1" style="text-align:center;">
+        <p style="font-family:'Dancing Script',cursive;font-size:clamp(1.6rem,3.5vw,2.2rem);color:#c9184a;text-shadow:0 0 20px rgba(255,138,174,0.6);line-height:1.5;">
+          In every lifetime, I'd still find my way back to you. 🫶✨
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- HIDDEN MESSAGE BUTTON -->
+  <section class="message-section">
+    <button class="reveal-btn" onclick="openModal()">A Message For You ❤️</button>
+  </section>
+
+  <!-- ENDING -->
+  <section class="ending">
+    <div class="ending-cherry">🍒</div>
+  </section>
+
+  <footer>Made with ❤️ for my Cherry</footer>
+</main>
+
+<script>
+  // ========== INTRO ==========
+  function enterSite() {
+    const intro = document.getElementById('intro');
+    const main = document.getElementById('mainContent');
+    intro.classList.add('hidden');
+    setTimeout(() => {
+      main.style.display = 'block';
+      main.style.animation = 'fade-up 1s ease';
+      startHearts();
+      observeCards();
+    }, 800);
+  }
+
+  // ========== FLOATING HEARTS ==========
+  function startHearts() {
+    const container = document.getElementById('hearts');
+    const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '🌸', '✨', '🍒'];
+    function spawn() {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 1.2 + 0.9) + 'rem';
+      heart.style.animationDuration = (Math.random() * 8 + 8) + 's';
+      heart.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+      heart.style.opacity = (Math.random() * 0.5 + 0.4);
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 16000);
+    }
+    setInterval(spawn, 500);
+    for (let i = 0; i < 12; i++) {
+      setTimeout(spawn, i * 400);
+    }
+  }
+
+  // ========== SCROLL ANIMATIONS ==========
+  function observeCards() {
+    const wrappers = document.querySelectorAll('.card-wrapper');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    wrappers.forEach(w => observer.observe(w));
+  }
+
+  // ========== MODAL ==========
+  function openModal() {
+    document.getElementById('modal').classList.add('active');
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+  }
+  document.getElementById('modal').addEventListener('click', (e) => {
+    if (e.target.id === 'modal') closeModal();
+  });
+
+  // ========== MUSIC (Web Audio API - soft romantic tone) ==========
+  let audioCtx = null;
+  let isPlaying = false;
+  let musicInterval = null;
+
+  function toggleMusic() {
+    const btn = document.getElementById('musicBtn');
+    if (!isPlaying) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      isPlaying = true;
+      btn.classList.add('playing');
+      btn.textContent = '🔊';
+      playSoftMelody();
+    } else {
+      isPlaying = false;
+      btn.classList.remove('playing');
+      btn.textContent = '🎵';
+      if (musicInterval) clearInterval(musicInterval);
+      if (audioCtx) audioCtx.close().then(() => audioCtx = null);
+    }
+  }
+
+  function playNote(freq, duration, delay = 0) {
+    if (!audioCtx || !isPlaying) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, audioCtx.currentTime + delay);
+    gain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + delay + 0.3);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  }
+
+  function playSoftMelody() {
+    // Soft romantic chord progression in C major
+    const melody = [
+      {notes: [261.63, 329.63, 392.00], dur: 4},  // C major
+      {notes: [220.00, 261.63, 329.63], dur: 4},  // A minor
+      {notes: [174.61, 220.00, 261.63], dur: 4},  // F major
+      {notes: [196.00, 246.94, 293.66], dur: 4},  // G major
+    ];
+    let i = 0;
+    function loop() {
+      if (!isPlaying) return;
+      const chord = melody[i % melody.length];
+      chord.notes.forEach((n, idx) => playNote(n, chord.dur, idx * 0.05));
+      i++;
+    }
+    loop();
+    musicInterval = setInterval(loop, 4500);
+  }
+</script>
+</body>
+</html>
